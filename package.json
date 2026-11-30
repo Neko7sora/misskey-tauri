@@ -9,8 +9,8 @@
     "npm": "12.2.3"
   },
   "scripts": {
-    "dev": "vite --host 127.0.0.1 --port 1420",
-    "build": "tsc -b && vite build",
+    "dev": "vite --config vite.config.ts",
+    "build": "tsc -b && vite build --config vite.config.ts",
     "lint": "eslint . --max-warnings=0",
     "typecheck": "tsc -b",
     "format": "prettier --check .",

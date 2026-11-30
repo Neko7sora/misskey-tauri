@@ -10,6 +10,8 @@ jobs:
   publish-tauri:
     permissions:
       contents: write
+    outputs:
+      release-id: ${{ steps.tauri.outputs.releaseId }}
     strategy:
       fail-fast: false
       matrix:
@@ -65,13 +67,15 @@ jobs:
       - name: Set release version
         run: node .github/scripts/set-release-version.mjs
 
-      - uses: tauri-apps/tauri-action@action-v1.0.0
+      - id: tauri
+        uses: tauri-apps/tauri-action@action-v1.0.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           tagName: app-v__VERSION__
           releaseName: App v__VERSION__
           releaseBody: See the assets to download this version and install.
+          releaseCommitish: ${{ github.sha }}
           releaseDraft: true
           prerelease: false
           args: --target ${{ matrix.target }} ${{ matrix.bundle-args }}
@@ -88,3 +92,16 @@ jobs:
             src-tauri/target/${{ matrix.target }}/release/bundle/deb/*.deb
             src-tauri/target/${{ matrix.target }}/release/bundle/rpm/*.rpm
             src-tauri/target/${{ matrix.target }}/release/bundle/appimage/*.AppImage
+
+  publish-release:
+    needs: publish-tauri
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Publish completed release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_ID: ${{ needs.publish-tauri.outputs.release-id }}
+        run: |
+          gh api --method PATCH "repos/$GITHUB_REPOSITORY/releases/${RELEASE_ID:?Missing release ID}" -F draft=false --silent

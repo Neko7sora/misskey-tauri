@@ -126,7 +126,7 @@ GitHub Actions の [`.github/workflows/tauri-action.yml`](./.github/workflows/ta
 - Ubuntu 24.04
 - Windows
 
-生成された成果物は GitHub Release の draft に添付されます。
+6ターゲットすべてのビルドと成果物のアップロードが成功すると、GitHub Actions がドラフトリリースを自動公開します。
 Apple Silicon ではファイル名に `aarch64` が含まれる DMG、Intel Mac では `x64` が含まれる DMG を選んでください。
 
 ## 関連ファイル

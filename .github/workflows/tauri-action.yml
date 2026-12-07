@@ -16,9 +16,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - platform: ubuntu-24.04
+          - platform: ubuntu-26.04
             target: x86_64-unknown-linux-gnu
-          - platform: ubuntu-24.04-arm
+          - platform: ubuntu-26.04-arm
             target: aarch64-unknown-linux-gnu
             bundle-args: --bundles deb,rpm
           - platform: windows-latest

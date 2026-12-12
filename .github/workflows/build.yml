@@ -56,6 +56,10 @@ jobs:
           workspaces: "./src-tauri -> target"
           key: ${{ matrix.target }}
 
+      - name: Test navigation rules
+        if: matrix.target == 'aarch64-apple-darwin'
+        run: cargo test --locked --manifest-path src-tauri/Cargo.toml
+
       - name: Setup npm
         run: npm install --global npm@12.2.3
 

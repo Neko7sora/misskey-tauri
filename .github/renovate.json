@@ -5,7 +5,8 @@
   "packageRules": [
     {
       "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "minor and patch updates",
       "automerge": true
     }
-  ],
+  ]
 }

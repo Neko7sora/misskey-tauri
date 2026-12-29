@@ -125,8 +125,8 @@ macOS のバンドルには [Tauri の ad-hoc 署名](https://v2.tauri.app/distr
 - `npm run build`: TypeScript チェック + Vite 本番ビルド
 - `npm run lint`: Oxlint
 - `npm run typecheck`: TypeScript 型チェック
-- `npm run format`: Prettier チェック
-- `npm run format:write`: Prettier 整形
+- `npm run format`: Oxfmt チェック
+- `npm run format:write`: Oxfmt 整形
 - `npm run tauri`: Tauri CLI
 - `npm run tauri:dev`: Tauri 開発起動
 - `npm run tauri:build`: Tauri 本番ビルド

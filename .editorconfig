@@ -38,9 +38,6 @@ insert_final_newline = false
 indent_style = space
 insert_final_newline = false
 
-[*.json]
-indent_style = space
-insert_final_newline = false
 
 [.{node-version,editorconfig,git*}]
 insert_final_newline = false

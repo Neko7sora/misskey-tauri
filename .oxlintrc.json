@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "oxc", "unicorn"],
+  "categories": { "correctness": "error" },
+  "rules": {
+    "typescript/no-explicit-any": "error",
+    "typescript/no-non-null-asserted-optional-chain": "error"
+  },
+  "ignorePatterns": [
+    "dist/**",
+    "src-tauri/target/**",
+    "**/*.d.ts",
+    "vite.config.js"
+  ]
+}

@@ -97,7 +97,7 @@ npm run build
 npm run tauri:build
 ```
 
-`npm run build` と `npm run typecheck` は `tsc -b` を使うため、2 系統の TypeScript 設定をインクリメンタルにまとめて検査します。
+`npm run build` と `npm run typecheck` は TypeScript 7 の `tsc -b` で、2 系統の TypeScript 設定をインクリメンタルにまとめて検査します。
 
 主な生成先:
 
@@ -123,7 +123,7 @@ macOS のバンドルには [Tauri の ad-hoc 署名](https://v2.tauri.app/distr
 
 - `npm run dev`: Vite 開発サーバー
 - `npm run build`: TypeScript チェック + Vite 本番ビルド
-- `npm run lint`: ESLint
+- `npm run lint`: Oxlint
 - `npm run typecheck`: TypeScript 型チェック
 - `npm run format`: Prettier チェック
 - `npm run format:write`: Prettier 整形
